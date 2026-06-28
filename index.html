@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valarie Kite · Research Portfolio</title>
+<meta name="description" content="Valarie Kite is a researcher and curriculum strategist who turns questions about how people learn and work into evidence leaders can act on. A portfolio of mixed methods, qualitative, and process design case studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16202f;
+    --navy-deep:#101826;
+    --paper:#f4f1ea;
+    --paper-warm:#ece6da;
+    --ink:#1c2330;
+    --ink-soft:#46505f;
+    --gold:#c39b46;
+    --gold-soft:#d8b86a;
+    --line:rgba(28,35,48,0.14);
+    --line-light:rgba(244,241,234,0.16);
+    --display:'Fraunces',Georgia,serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold-soft);color:var(--navy-deep);}
+
+  .progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));z-index:200;transition:width .1s linear;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:600;color:var(--gold);
+    display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);
+    color:var(--paper);
+    min-height:92vh;
+    display:flex;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 78% 18%,rgba(195,155,70,0.16),transparent 46%),
+               radial-gradient(circle at 8% 92%,rgba(195,155,70,0.08),transparent 40%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2;width:100%;}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:0;max-width:880px;}
+  .hero .eyebrow{color:var(--gold-soft);}
+  .hero .eyebrow::before{background:var(--gold-soft);}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(3.1rem,8vw,6.2rem);
+    line-height:.98;
+    letter-spacing:-0.015em;
+    margin:.5em 0 .3em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:400;}
+  .hero .dek{
+    font-size:clamp(1.12rem,2vw,1.4rem);
+    color:rgba(244,241,234,0.82);
+    max-width:60ch;
+    font-weight:400;
+  }
+  .hero .role{
+    margin-top:2.2rem;padding-top:1.6rem;
+    border-top:1px solid var(--line-light);
+    display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;
+    font-size:.92rem;color:rgba(244,241,234,0.7);
+  }
+  .hero .role strong{color:var(--paper);font-weight:600;}
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    z-index:3;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(244,241,234,0.5);display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  }
+  .scroll-cue span{display:block;width:1px;height:38px;background:linear-gradient(var(--gold-soft),transparent);animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6);}50%{opacity:1;transform:scaleY(1);}}
+
+  /* ---------- ABOUT ---------- */
+  .about{padding:120px 0 90px;}
+  .about-grid{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:56px;}
+  .sticky-label{position:sticky;top:60px;align-self:start;}
+  .sticky-label .num{font-family:var(--display);font-size:2.4rem;color:var(--gold);font-weight:500;line-height:1;}
+  .sticky-label .lbl{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:.5rem;font-weight:600;}
+  .about-body p{font-size:1.18rem;color:var(--ink);margin-bottom:1.3em;max-width:64ch;}
+  .about-body p.lead{
+    font-family:var(--display);font-size:clamp(1.5rem,3vw,2.05rem);
+    line-height:1.32;font-weight:400;color:var(--navy);margin-bottom:1em;
+  }
+  .about-body p.lead em{font-style:italic;color:var(--gold);}
+  .about-body .quiet{color:var(--ink-soft);font-size:1.04rem;}
+
+  /* ---------- WORK ---------- */
+  .work{padding:30px 0 120px;}
+  .work-head{margin-bottom:54px;max-width:62ch;}
+  .work-head h2{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(2rem,4vw,2.9rem);line-height:1.08;
+    letter-spacing:-0.01em;color:var(--navy);margin:.55em 0 .4em;
+  }
+  .work-head p{color:var(--ink-soft);font-size:1.08rem;max-width:58ch;}
+
+  .cases{display:grid;gap:26px;}
+  .case{
+    display:grid;grid-template-columns:minmax(0,84px) 1fr auto;
+    align-items:start;gap:30px;
+    background:#fbfaf6;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px 38px;
+    text-decoration:none;color:inherit;
+    position:relative;
+    transition:transform .35s cubic-bezier(.2,.7,.3,1),border-color .35s,box-shadow .35s;
+  }
+  .case::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--gold);transform:scaleY(0);transform-origin:top;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1);
+  }
+  .case:hover{transform:translateY(-3px);border-color:rgba(195,155,70,0.5);box-shadow:0 18px 40px -28px rgba(16,24,38,0.5);}
+  .case:hover::before{transform:scaleY(1);}
+  .case .cnum{font-family:var(--display);font-size:1.6rem;color:var(--gold);font-weight:500;line-height:1;padding-top:.2rem;}
+  .case .ckicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:.6rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
+  .case h3{font-family:var(--display);font-weight:500;font-size:1.5rem;line-height:1.18;color:var(--navy);margin-bottom:.5rem;letter-spacing:-0.01em;}
+  .case p{color:var(--ink-soft);font-size:1rem;max-width:58ch;}
+  .case .arrow{align-self:center;font-size:1.5rem;color:var(--gold);transition:transform .35s;line-height:1;}
+  .case:hover .arrow{transform:translateX(6px);}
+  .tag{
+    display:inline-block;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:600;padding:.25em .7em;border-radius:100px;
+  }
+  .tag.live{background:rgba(195,155,70,0.16);color:#8a6d24;border:1px solid rgba(195,155,70,0.4);}
+  .tag.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:.5em;vertical-align:middle;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--navy);color:var(--paper);padding:96px 0;}
+  .contact .wrap{max-width:780px;text-align:center;}
+  .contact .eyebrow{color:var(--gold-soft);justify-content:center;}
+  .contact .eyebrow::before{background:var(--gold-soft);}
+  .contact h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.12;margin:.5em 0 .6em;}
+  .contact h2 em{font-style:italic;color:var(--gold-soft);}
+  .contact p{color:rgba(244,241,234,0.78);font-size:1.1rem;max-width:52ch;margin:0 auto 2.4rem;}
+  .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .links a{
+    text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.02em;
+    padding:.85em 1.8em;border-radius:3px;transition:all .3s;
+  }
+  .links a.primary{background:var(--gold);color:var(--navy-deep);}
+  .links a.primary:hover{background:var(--gold-soft);transform:translateY(-2px);}
+  .links a.ghost{border:1px solid var(--line-light);color:var(--paper);}
+  .links a.ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+
+  footer{background:var(--navy-deep);color:rgba(244,241,234,0.45);padding:30px 0;font-size:.84rem;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer .name{font-family:var(--display);color:rgba(244,241,234,0.7);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:760px){
+    .wrap{padding:0 22px;}
+    .about-grid{grid-template-columns:1fr;gap:24px;}
+    .sticky-label{position:static;display:flex;align-items:baseline;gap:14px;}
+    .case{grid-template-columns:54px 1fr;padding:26px 24px;gap:18px;}
+    .case .arrow{display:none;}
+    .hero{min-height:88vh;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<style id="pk-nav-style">
+.pk-nav{position:sticky;top:0;z-index:150;background:#101826;border-bottom:1px solid rgba(195,155,70,0.28);font-family:'Hanken Grotesk',system-ui,sans-serif;}
+.pk-nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:11px 22px;}
+.pk-brand{font-family:'Fraunces',Georgia,serif;color:#f4f1ea;font-size:1.05rem;font-weight:600;text-decoration:none;letter-spacing:.01em;white-space:nowrap;margin-right:auto;}
+.pk-brand:hover{color:#d8b86a;}
+.pk-links{display:flex;align-items:center;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.pk-links::-webkit-scrollbar{display:none;}
+.pk-links a{color:rgba(244,241,234,0.72);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.01em;padding:6px 10px;border-radius:4px;white-space:nowrap;transition:color .2s,background .2s;}
+.pk-links a:hover{color:#f4f1ea;background:rgba(244,241,234,0.06);}
+.pk-links a.pk-current{color:#d8b86a;}
+.pk-links a.pk-current::after{content:"";display:block;height:2px;background:#c39b46;border-radius:2px;margin-top:3px;}
+@media(max-width:760px){.pk-brand{font-size:.98rem;}.pk-nav-inner{padding:9px 14px;gap:8px;}}
+@media(prefers-reduced-motion:reduce){.pk-nav *{transition:none!important;}}
+</style>
+<nav class="pk-nav" aria-label="Portfolio">
+  <div class="pk-nav-inner">
+    <a class="pk-brand" href="index.html">Valarie Kite</a>
+    <div class="pk-links"><a href="general-education-renaissance/index.html">Gen Ed Renaissance</a><a href="critical-thinking-study/index.html">Critical Thinking</a><a href="student-health-wellness/index.html">Student Wellness</a><a href="curriculum-process-improvement/index.html">Curriculum Process</a><a href="cas-process-improvement/index.html">Career Services</a></div>
+  </div>
+</nav>
+
+<div class="progress" id="progress"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <span class="eyebrow">Research Portfolio</span>
+      <h1>Valarie <em>Kite</em></h1>
+      <p class="dek">I turn questions about how people learn and work into evidence that leaders can act on. Mixed methods studies, qualitative fieldwork, and process design, built to change what an institution actually does.</p>
+      <div class="role">
+        <span><strong>Executive Director of Assessment and Curriculum</strong>, SCAD</span>
+        <span><strong>Doctoral Researcher</strong>, UNC Chapel Hill</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>Explore the work</div>
+</header>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="sticky-label">
+        <div class="num">01</div>
+        <div class="lbl">About</div>
+      </div>
+      <div class="about-body">
+        <p class="lead reveal">I work at the seam between research rigor and editorial craft, where a study only matters if someone can <em>understand it and use it</em>.</p>
+        <p class="reveal">For most of my career I have been the person an institution asks when it needs to know something true about its own people. What do students actually carry out of a general education. Where does a wellness program help and where does it only look like it helps. Whether the way we revise curriculum survives contact with the people who depend on it. I design the study, run the fieldwork, sit with the data, and then do the harder part, which is making the finding legible enough that a dean or a council can move on it.</p>
+        <p class="reveal">The studies here span quantitative survey work across hundreds of respondents, qualitative interviews and focus groups, and the design of systems that other people have to operate after I leave the room. What ties them together is a habit of treating a research question as a thing to be answered honestly, not decorated, and treating the report as part of the design, not an afterthought.</p>
+        <p class="quiet reveal">I am a storyteller as much as a researcher. The evidence is the spine. The story is how it travels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work">
+  <div class="wrap">
+    <div class="work-head reveal">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Five studies, one practice.</h2>
+      <p>Each piece is a self contained case study. They are sequenced roughly from the flagship doctoral research outward to the applied process and design work.</p>
+    </div>
+
+    <div class="cases">
+
+      <a class="case reveal" href="general-education-renaissance/index.html">
+        <div class="cnum">01</div>
+        <div>
+          <div class="ckicker">Mixed Methods · Doctoral Research <span class="tag live">Ongoing</span></div>
+          <h3>The General Education Renaissance</h3>
+          <p>A comparative survey across alumni, faculty, academic leaders, and employers, asking whether traditional general education competencies still prepare students for AI augmented careers. Feeding a live curriculum revision at SCAD.</p>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <a class="case reveal" href="critical-thinking-study/index.html">
+        <div class="cnum">02</div>
+        <div>
+          <div class="ckicker">Qualitative Interviews <span class="tag live">Ongoing</span></div>
+          <h3>What We Mean When We Say Critical Thinking</h3>
+          <p>A qualitative interview study collecting faculty accounts of critical thinking, the offshoot that grew out of the Renaissance work. A snapshot from an evolving research question rather than a settled definition.</p>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <a class="case reveal" href="student-health-wellness/index.html">
+        <div class="cnum">03</div>
+        <div>
+          <div class="ckicker">Qualitative · Focus Groups</div>
+          <h3>Measuring Feeling, Not Foot Traffic</h3>
+          <p>Reframing a wellness evaluation away from binary survey instruments toward a four population focus group protocol. The findings changed a counseling access policy the same week they were presented.</p>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <a class="case reveal" href="curriculum-process-improvement/index.html">
+        <div class="cnum">04</div>
+        <div>
+          <div class="ckicker">Systems &amp; Process Design</div>
+          <h3>Building the Curriculum Process</h3>
+          <p>Replacing years of improvisation with a designed, repeatable, stakeholder centered curriculum revision system, and then continuously improving it with survey evidence. Continuous improvement as the real deliverable.</p>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <a class="case reveal" href="cas-process-improvement/index.html">
+        <div class="cnum">05</div>
+        <div>
+          <div class="ckicker">UX Research · Process Improvement</div>
+          <h3>Redesigning Career and Alumni Services</h3>
+          <p>An embedded discovery to redesign to implementation engagement: stakeholder research, a hard architectural decision, and a shipped system that reshaped how a fifty person operation works.</p>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Let us talk about <em>the work</em>.</h2>
+    <p>I am open to conversations about research, learning, and how organizations come to know things about the people they serve.</p>
+    <div class="links">
+      <a class="primary" href="mailto:REPLACE_WITH_EMAIL">Email me</a>
+      <a class="ghost" href="REPLACE_WITH_LINKEDIN_URL">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="name">Valarie Kite</span>
+    <span>Research, curriculum, and the craft of making evidence legible.</span>
+  </div>
+</footer>
+
+<script>
+  // progress bar
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const scrolled=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    bar.style.width=(scrolled*100)+'%';
+  },{passive:true});
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
