@@ -182,6 +182,30 @@
   .p-foot a{color:var(--gold-deep);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
   .p-foot a:hover{color:var(--navy)}
 
+  /* ---- video embed ---- */
+  .video-wrap video{width:100%;display:block;background:#0f2a41;box-shadow:0 12px 30px rgba(22,58,89,.1)}
+
+  /* ---- coded transcript excerpt ---- */
+  .coded-transcript{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 12px 30px rgba(22,58,89,.07)}
+  .ct-head{padding:20px 28px;background:var(--navy);color:var(--cream);display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+  .ct-title{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .ct-key{display:flex;flex-wrap:wrap;gap:8px}
+  .ct-chip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:100px;color:#1a1a1a}
+  .ct-chip.ct-y{background:#f6e84a}
+  .ct-chip.ct-g{background:#5fe36a}
+  .ct-chip.ct-r{background:#ff6b5e;color:#3a0d08}
+  .ct-chip.ct-c{background:#7ce8e0}
+  .ct-body{padding:28px 32px}
+  .ct-body p{font-size:16px;line-height:1.85;color:var(--ink)}
+  .ct-body p+p{margin-top:16px}
+  .ct-ts{font-size:13px;color:var(--gold-deep);text-decoration:underline;text-underline-offset:2px}
+  .ct-body mark{padding:1px 2px;border-radius:2px;color:#1a1a1a}
+  .ct-body mark.ct-y{background:#f6e84a}
+  .ct-body mark.ct-g{background:#5fe36a}
+  .ct-body mark.ct-r{background:#ff6b5e}
+  .ct-body mark.ct-c{background:#7ce8e0}
+  .ct-more{font-style:italic;color:var(--muted);font-size:14.5px!important}
+
   /* ---- participant ---- */
   .voice{background:var(--navy);color:var(--cream)}
   .voice .ov-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -615,10 +639,63 @@
   </div>
 </section>
 
+<!-- ============ ARTMAKING AS ANALYSIS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-label reveal"><span class="n">07</span><span class="eyebrow">An alternate analytic lens</span></div>
+    <h2 class="reveal">Listening for resonance: a sound collage as analysis</h2>
+    <p class="kicker reveal muted">Coding the transcript answered what he said. A second pass asked what the account sounded like, treating the edit itself as an analytic act rather than an illustration of findings reached beforehand.</p>
+
+    <div class="method-row reveal" style="margin-top:28px">
+      <span class="pill">54 <b>min</b> original recording</span>
+      <span class="pill">3 <b>tracks</b> in Premiere</span>
+      <span class="pill">~8 <b>min</b> linear sound collage</span>
+      <span class="pill">4 <b>themes</b> on re-transcription</span>
+      <span class="pill">179 <b>phrases</b> in the final video</span>
+    </div>
+
+    <p class="reveal" style="margin-top:26px;font-size:17px;line-height:1.65;max-width:70ch">Grounded in Flint and Perry's (2025) argument that artmaking can itself be the analytic process rather than an illustration of it, I imported the Zoom recording into Adobe Premiere and built three audio tracks: original audio, description, and recognition. Listening in short passes, I isolated any clip that spoke to how the participant described or recognized critical thinking and moved it into its themed track, cutting fifty-four minutes to a linear eight-minute sound collage rather than a layered one, after early attempts at overlapping clips felt like they stripped the interview of its meaning.</p>
+
+    <div class="protocol reveal" style="margin-top:32px">
+      <img src="assets/premiere_audio_sequence.png" alt="Adobe Premiere sequence showing Description and Recognition audio tracks" style="width:100%;display:block;border-bottom:1px solid var(--line)">
+      <div class="p-foot">The description and recognition tracks in Adobe Premiere, after coding and isolating clips from the original fifty-four minute recording.</div>
+    </div>
+
+    <p class="reveal" style="margin-top:26px;font-size:17px;line-height:1.65;max-width:70ch">The audio alone still needed a visual counterpart, so I had the collage re-transcribed and hand coded it into four themes: description and recognition, plus two that emerged along the way, not critical thinking and teaching critical thinking. Working with Claude, I generated a companion video where each coded phrase appears in its category color at a random point on the screen and stays there, so the frame fills and grows more crowded and harder to read as the recording plays, a visual echo of how much gathers in one conversation about a single, contested idea.</p>
+
+    <div class="coded-transcript reveal" style="margin-top:32px">
+      <div class="ct-head">
+        <span class="ct-title">Coded transcript, excerpt</span>
+        <div class="ct-key">
+          <span class="ct-chip ct-y">Defining Critical Thinking</span>
+          <span class="ct-chip ct-g">Recognizing Critical Thinking</span>
+          <span class="ct-chip ct-r">Not Critical Thinking</span>
+          <span class="ct-chip ct-c">Teaching Critical Thinking</span>
+        </div>
+      </div>
+      <div class="ct-body">
+        <p><b>Speaker 2</b> <span class="ct-ts">0:07</span></p>
+        <p>person with probably five different opinions on what right is, in some sense, to <mark class="ct-y">process experience</mark>, to <mark class="ct-y">process information</mark>, to process just <mark class="ct-y">the world around you</mark>, and <mark class="ct-y">make sense</mark> of it in <mark class="ct-y">meaningful ways</mark>, <mark class="ct-y">rational</mark>, an <mark class="ct-y">emotional</mark> way, some element of <mark class="ct-y">reflection</mark>, <mark class="ct-y">questioning</mark>, <mark class="ct-y">interrogation</mark>. It's <mark class="ct-y">not just a reflexive</mark> process. It always involves that sort of <mark class="ct-y">reflection</mark>, <mark class="ct-y">processing</mark>, <mark class="ct-y">making meaning</mark> in some way, <mark class="ct-y">comfort with complexity</mark> and <mark class="ct-y">ambiguity</mark>. One of the reasons I love non-traditional aged learners is that they come with a lot of <mark class="ct-g">life experience</mark>, which often helps them to <mark class="ct-g">see past the simple answer</mark> and to <mark class="ct-g">not accept the simple answer</mark> and to <mark class="ct-g">go a little deeper</mark>, be <mark class="ct-g">comfortable with ambiguity</mark> and <mark class="ct-g">complexity</mark> and <mark class="ct-g">uncertainty</mark>, and being able to <mark class="ct-g">reflect</mark> on that and <mark class="ct-g">come up with solutions</mark> that may not be the simplest ones. A starting point, I could probably go on for hours. Such a wonderful student, a mass comm journalism major, political science major. I think the first time I realized that she was really a <mark class="ct-g">critical thinker</mark>, and this is often the first sign that someone is going to be a <mark class="ct-g">good critical thinker</mark>, is when they're sitting in a classroom and I say something or raise a topic in discussion, and the first thing I hear from them is <mark class="ct-g">I disagree</mark>&hellip;</p>
+        <p class="ct-more">&hellip; continues for three coded pages, sorted into all four themes.</p>
+      </div>
+    </div>
+
+    <div class="video-wrap reveal" style="margin-top:30px">
+      <video controls preload="metadata" src="assets/Sonic_Resonance_Collage.mp4"></video>
+      <div class="p-foot" style="border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px">Sonic Resonance: a 7.6 minute word collage built from the coded interview audio and transcript.</div>
+    </div>
+
+    <div class="quote reveal" style="margin-top:32px;max-width:70ch">
+      <p>What started as editing down some audio to create a collage turned into a thirty-six hour hackathon, with a final outcome I am so proud of.</p>
+    </div>
+    <p class="reveal" style="margin-top:14px;font-size:13.5px;color:var(--muted)">Flint, M. A., &amp; Perry, S. A. B. (2025). Exploring relationality, wonder, and resonance: Artmaking as (thematic) analysis. In J. R. Wolgemuth, K. W. Guyotte, &amp; S. A. Shelton (Eds.), <i>Expanding approaches to thematic analysis: Creative engagements with qualitative data</i> (pp. 219&ndash;236). Routledge.</p>
+  </div>
+</section>
+
 <!-- ============ BRIDGE ============ -->
 <section class="bridge">
   <div class="wrap">
-    <div class="sec-label reveal"><span class="n">07</span><span class="eyebrow">Answering the second question</span></div>
+    <div class="sec-label reveal"><span class="n">08</span><span class="eyebrow">Answering the second question</span></div>
     <h2 class="reveal">What it reveals for art and design</h2>
     <p class="kicker reveal">His own teaching builds the bridge. He gives UX students an assignment to compose a scene in a graphics language with set parameters: a minimum number of shapes, a few required elements. A student can satisfy every parameter and produce something flat and generic. Critical thinking shows up somewhere else entirely, in the student who treats the brief as a floor rather than a ceiling.</p>
 
@@ -642,7 +719,7 @@
 <!-- ============ DEFINITION ============ -->
 <section class="definition">
   <div class="wrap">
-    <div class="sec-label reveal"><span class="n" style="color:var(--gold)">08</span><span class="eyebrow on-navy">The synthesis</span></div>
+    <div class="sec-label reveal"><span class="n" style="color:var(--gold)">09</span><span class="eyebrow on-navy">The synthesis</span></div>
     <div class="def-plate reveal">
       <div class="d-eye">An emerging working definition</div>
       <p class="d-text"><b>Critical thinking is the disposition and capacity to reflect on, question, and make meaning of information and experience,</b> rather than applying memorized procedures reflexively. It becomes visible when a student diverges intentionally from a template, synthesizes toward a reasoned position, and can articulate the reasoning behind that move. In art and design, it surfaces in the space between the brief and the work.</p>
@@ -675,7 +752,7 @@
 <!-- ============ IMPLICATIONS ============ -->
 <section>
   <div class="wrap">
-    <div class="sec-label reveal"><span class="n">09</span><span class="eyebrow">Where this leads</span></div>
+    <div class="sec-label reveal"><span class="n">10</span><span class="eyebrow">Where this leads</span></div>
     <h2 class="reveal">Implications for practice</h2>
     <p class="kicker reveal muted">Five implications follow directly from the account and speak to the work ahead with the Curriculum Council and faculty.</p>
     <div class="impl-grid reveal">
@@ -691,7 +768,7 @@
 <!-- ============ DELIVERABLES ============ -->
 <section class="deliverables">
   <div class="wrap">
-    <div class="sec-label reveal"><span class="n">10</span><span class="eyebrow">The deliverables</span></div>
+    <div class="sec-label reveal"><span class="n">11</span><span class="eyebrow">The deliverables</span></div>
     <h2 class="reveal">From transcript to a stakeholder ready package</h2>
     <p class="kicker reveal muted">The analysis became a findings report and a fourteen slide deck for the Curriculum Council. Select any slide to view it full size.</p>
     <div class="gallery reveal" id="gallery"></div>
@@ -713,6 +790,10 @@
         <span class="badge">DOCX</span>
         <span><span class="dl-t">Purpose and Questions</span><span class="dl-s">The three version evolution with reflections</span></span>
       </a>
+      <a class="dl" href="downloads/Sonic_Resonance_Analysis.docx" download>
+        <span class="badge">DOCX</span>
+        <span><span class="dl-t">Sonic Resonance Analysis</span><span class="dl-s">Write-up of the sound collage as an analytic method</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -720,7 +801,7 @@
 <!-- ============ CLOSE ============ -->
 <section class="close">
   <div class="wrap narrow">
-    <div class="sec-label reveal"><span class="n" style="color:var(--gold)">11</span><span class="eyebrow on-navy">Significance and next steps</span></div>
+    <div class="sec-label reveal"><span class="n" style="color:var(--gold)">12</span><span class="eyebrow on-navy">Significance and next steps</span></div>
     <h2 class="reveal">One account does not settle a definition. It shows you where to point the instrument.</h2>
     <p class="reveal">This study gives the inquiry a grounded, vivid description of what critical thinking looks like to one expert observer, in language that already spans the analytical and the creative. Its central claim, that critical thinking is a process level phenomenon recognizable only through visible reasoning, supports the larger argument that in the age of AI the construct can be assessed only through evidence of how a student thinks. The next step is to interview more faculty and leaders, find where their descriptions converge and diverge, and build the shared definition from the patterns that hold.</p>
     <div class="sign reveal">
